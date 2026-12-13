@@ -1,5 +1,5 @@
-import { useState, type MouseEvent } from 'react';
-import { AnimatePresence, motion, useMotionValue, useSpring } from 'framer-motion';
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -303,17 +303,6 @@ function CaseStudyModal({
 
 export function Projects() {
   const [selectedProject, setSelectedProject] = useState<ProjectCaseStudy | null>(null);
-  const [hoveredProject, setHoveredProject] = useState<ProjectCaseStudy | null>(null);
-
-  const previewX = useMotionValue(-300);
-  const previewY = useMotionValue(-300);
-  const springX = useSpring(previewX, { stiffness: 260, damping: 28 });
-  const springY = useSpring(previewY, { stiffness: 260, damping: 28 });
-
-  const handleRowMove = (e: MouseEvent<HTMLElement>) => {
-    previewX.set(e.clientX + 24);
-    previewY.set(e.clientY - 70);
-  };
 
   return (
     <section
@@ -321,45 +310,6 @@ export function Projects() {
       className="relative z-10 overflow-hidden bg-[#FBF7F0] py-24 text-[#111113] sm:py-32"
     >
       <div className="bg-ivory-dots pointer-events-none absolute inset-0 opacity-75" />
-
-      {/* Pointer-Following Floating Visual Preview (Desktop) */}
-      <AnimatePresence>
-        {hoveredProject && (
-          <motion.div
-            initial={{ opacity: 0, scale: 0.88 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.9 }}
-            transition={{ duration: 0.18 }}
-            style={{ left: springX, top: springY }}
-            className="pointer-events-none fixed z-30 hidden w-72 overflow-hidden rounded-2xl border border-[#111113]/15 bg-[#111113] p-4 text-[#FBF7F0] shadow-2xl lg:block"
-          >
-            <div className="flex items-center justify-between font-mono text-[10px] text-[#C8F54A]">
-              <span>EXHIBITION {hoveredProject.index}</span>
-              <span>CLICK TO INSPECT</span>
-            </div>
-            <div className="mt-2 font-display text-sm font-bold leading-snug">
-              {hoveredProject.title}
-            </div>
-            <div className="mt-3 space-y-1.5">
-              {hoveredProject.pipeline.map((stage) => (
-                <div
-                  key={stage.step}
-                  className="flex items-center gap-2 rounded-lg bg-white/5 px-2.5 py-1.5 font-mono text-[10px]"
-                >
-                  <span
-                    className={
-                      hoveredProject.accent === 'coral' ? 'text-[#FF5A36]' : 'text-[#60A5FA]'
-                    }
-                  >
-                    {stage.step}
-                  </span>
-                  <span className="truncate text-white/85">{stage.label}</span>
-                </div>
-              ))}
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       <div className="relative z-10 mx-auto max-w-6xl px-5 sm:px-8">
         <motion.div
@@ -382,8 +332,8 @@ export function Projects() {
           </div>
 
           <p className="max-w-sm text-sm leading-relaxed text-[#111113]/70">
-            Hover across each installation to preview its pipeline—click to open the interactive
-            engineering case study.
+            Explore each installation's architecture below, or open the interactive engineering
+            case study for a closer look.
           </p>
         </motion.div>
 
@@ -400,9 +350,6 @@ export function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.55, delay: idx * 0.08 }}
-                onMouseEnter={() => setHoveredProject(project)}
-                onMouseLeave={() => setHoveredProject(null)}
-                onMouseMove={handleRowMove}
                 className="group relative overflow-hidden rounded-[2rem] border border-[#111113]/12 bg-white p-7 shadow-[0_14px_44px_rgba(17,17,19,0.05)] transition hover:border-[#111113]/35 sm:p-11"
               >
                 <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
