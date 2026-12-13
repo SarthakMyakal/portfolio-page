@@ -1,0 +1,84 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", system-ui, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #111113;
+    color: #fbf7f0;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #111113;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #333338;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ff5a36;
+  }
+}
+
+.bg-dark-grid {
+  background-image:
+    linear-gradient(to right, rgba(251, 247, 240, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(251, 247, 240, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-ivory-dots {
+  background-image: radial-gradient(rgba(17, 17, 19, 0.075) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+.text-outline-light {
+  -webkit-text-stroke: 1.2px rgba(251, 247, 240, 0.55);
+  color: transparent;
+}
+
+.text-outline-dark {
+  -webkit-text-stroke: 1.2px rgba(17, 17, 19, 0.45);
+  color: transparent;
+}
+
+@keyframes slowSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.animate-slow-spin {
+  animation: slowSpin 26s linear infinite;
+}
+
+.animate-slow-spin-reverse {
+  animation: slowSpin 34s linear infinite reverse;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-slow-spin,
+  .animate-slow-spin-reverse {
+    animation: none;
+  }
+}

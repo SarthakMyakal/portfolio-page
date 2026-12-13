@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/components/capabilities.tsx","./src/components/commandterminal.tsx","./src/components/connect.tsx","./src/components/customcursor.tsx","./src/components/journey.tsx","./src/components/navbar.tsx","./src/components/profile.tsx","./src/components/projects.tsx","./src/data/portfolio.ts"],"version":"5.6.3"}
